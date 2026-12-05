@@ -1,3 +1,6 @@
+// LbPanel.java
+// 리더보드 화면
+
 import javax.swing.JPanel;
 
 public class LbPanel extends JPanel {

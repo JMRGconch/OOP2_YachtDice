@@ -1,8 +1,19 @@
 // 메인 게임 화면
 // 왼쪽: 점수판, 가운데: 주사위, 오른쪽: 턴 수 + 규칙 요약, 아래: 스킬
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
 
 public class GamePanel extends JPanel{
 	private MainFrame frame;  // MainFrame의 정보를 받음
@@ -12,7 +23,7 @@ public class GamePanel extends JPanel{
 	private SkillPanel skillPanel;  // 스킬 칸
 	
 	private JLabel turnLabel;  // 턴 수
-	private JTextArea ruleLabel;  // 규칙 설명 요약
+	private RulePanel rulePanel;  // 규칙 설명
 	
 	private int nowTurn = 1;  // 현재 턴
 	
@@ -25,56 +36,29 @@ public class GamePanel extends JPanel{
 		// 화면 가장자리 여백
 		setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));  
 		
-		// 점수판 위치 잡기 (왼쪽)
 		scoreBoardPanel = new ScoreBoardPanel();
-		add(scoreBoardPanel, BorderLayout.WEST);
-				
-		// 주사위 칸 위치 잡기 (가운데)
 		dicePanel = new DicePanel();
-		add(dicePanel, BorderLayout.CENTER);
-				
-		// 스킬 칸 위치 잡기 (아래)
 		skillPanel = new SkillPanel();
-		add(skillPanel, BorderLayout.SOUTH);
-				
-		// 현재 턴 수 표시 칸
 		turnLabel = new JLabel("턴  " + nowTurn + " / 12", SwingConstants.CENTER);
+		rulePanel = new RulePanel();
+		
+		// 턴 수 폰트 설정
 		turnLabel.setFont(turnLabel.getFont().deriveFont(Font.BOLD, 28f));
-		add(turnLabel, BorderLayout.EAST);
-				
-		// 규칙 요약 칸
-		//ruleLabel = new JLabel("")
 		
+		add(scoreBoardPanel, BorderLayout.WEST);  // 점수판 위치: 왼쪽
 		
+		// 중앙 화면을 따로 분리하여 추가
+		JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
+		centerPanel.add(dicePanel, BorderLayout.CENTER);  // 주사위 위치: 중앙
+		centerPanel.add(skillPanel, BorderLayout.SOUTH);  // 스킬 위치: 아래
+		add(centerPanel, BorderLayout.CENTER);  // centerPanel을 화면 가운데에 추가
 		
+		// 오른쪽 화면을 따로 분리하여 추가
+		JPanel rightPanel = new JPanel(new BorderLayout(0, 10));
+		rightPanel.add(turnLabel, BorderLayout.NORTH);  // 턴 수 위치: 위
+		rightPanel.add(rulePanel, BorderLayout.CENTER);  // 규칙 위치: 중앙
+		rightPanel.setPreferredSize(new Dimension(240, 0));  // 오른쪽 열의 너비
+		add(rightPanel, BorderLayout.EAST);  // rightPanel을 화면 오른쪽에 추가
 	}
-/*
-	// 오른쪽 정보 영역 (위: 턴 수 / 아래: 규칙 요약)
-	private JPanel infoArea() {
-		JPanel area = new JPanel(new BorderLayout(0, 10));
-		area.setPreferredSize(new Dimension(240, 0));  // 너비만 정함 (높이는 BorderLayout이 채움)
 
-		// 턴 수
-		turnLabel = new JLabel("턴  1 / 12", SwingConstants.CENTER);
-		turnLabel.setFont(turnLabel.getFont().deriveFont(Font.BOLD, 28f));
-		turnLabel.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(Color.DARK_GRAY, 2),  // 바깥 테두리
-				BorderFactory.createEmptyBorder(10, 0, 10, 0)));  // 글자 위아래 여백
-		area.add(turnLabel, BorderLayout.NORTH);
-
-		// 규칙 요약
-		ruleArea = new JTextArea(
-				"ㅁㄴㅇㄹ");
-		ruleArea.setEditable(false);  // 글을 고칠 수 없게 함
-		ruleArea.setFocusable(false);  // 클릭해도 커서가 생기지 않게 함
-		ruleArea.setLineWrap(true);  // 너비를 넘으면 줄바꿈
-		ruleArea.setWrapStyleWord(true);  // 단어 단위로 줄바꿈
-		ruleArea.setOpaque(false);  // 배경을 패널과 같게
-		ruleArea.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createTitledBorder("규칙 요약"),
-				BorderFactory.createEmptyBorder(5, 8, 5, 8)));
-		area.add(ruleArea, BorderLayout.CENTER);
-
-		return area;
-	}*/
 }

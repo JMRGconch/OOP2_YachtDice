@@ -1,9 +1,16 @@
 // GamePanel에 넣을 점수판 UI
 // 족보 이름 + 플레이어 2명의 점수 칸
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.util.EnumSet;
+
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 public class ScoreBoardPanel extends JPanel {
 	private static final int PLAYER_COUNT = 2;  // 플레이어 수
@@ -16,15 +23,10 @@ public class ScoreBoardPanel extends JPanel {
 	private JLabel[] totalLabels;  // 총점 칸
 
 	public ScoreBoardPanel() {
-		initUI();
-	}
-
-	// UI 배치
-	public void initUI() {
 		setLayout(new GridLayout(ROW_COUNT, PLAYER_COUNT + 1));  // 15줄 × 3칸 (족보, P1, P2)
 		setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY, 2));  // 바깥 테두리
 		setBackground(Color.WHITE);
-		setPreferredSize(new Dimension(450, 680));  // 화면 왼쪽 열의 크기
+		setPreferredSize(new Dimension(380, 680));  // 화면 왼쪽 열의 크기
 
 		playerNameLabels = new JLabel[PLAYER_COUNT];
 		scoreLabels = new JLabel[PLAYER_COUNT][CATEGORY_COUNT];

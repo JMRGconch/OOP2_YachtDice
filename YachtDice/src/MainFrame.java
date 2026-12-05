@@ -3,7 +3,6 @@ import javax.swing.*;
 public class MainFrame extends JFrame {
 	private TitlePanel titlePanel;  // 시작 패널
 	private GamePanel gamePanel;  // 인게임 패널
-	private RulePanel rulePanel;  // 규칙 설명 패널
 	private ResultPanel resultPanel;  // 결과 패널
 	private LbPanel lbPanel;  // 리더보드 패널
 	
@@ -14,7 +13,6 @@ public class MainFrame extends JFrame {
 		
 		titlePanel = new TitlePanel(this);
 		gamePanel = new GamePanel(this);
-		rulePanel = new RulePanel(this);
 		resultPanel = new ResultPanel(this);
 		lbPanel = new LbPanel(this);
 		
@@ -30,10 +28,6 @@ public class MainFrame extends JFrame {
 		else if (panelName.equals("gamePanel")) {
 			getContentPane().removeAll();  // 기존 패널을 없앰
 			getContentPane().add(gamePanel);  // gamePanel로 패널 변경
-		}
-		else if (panelName.equals("rulePanel")) {
-			getContentPane().removeAll();  // 기존 패널을 없앰
-			getContentPane().add(rulePanel);  // rulePanel로 패널 변경
 		}
 		else if (panelName.equals("resultPanel")) {
 			getContentPane().removeAll();  // 기존 패널을 없앰
