@@ -14,14 +14,9 @@ public class DicePanel extends JPanel {
 	private JButton confirmChangeButton;  // 주사위 변경 스킬의 확정 버튼
 
 	public DicePanel() {
-		initUI();
-	}
-	
-	// UI 배치
-	public void initUI() {
 		setLayout(new BorderLayout(0, 10));  // 두 영역 사이의 거리
-		add(keptArea(), BorderLayout.NORTH);  // 보관된 주사위 칸의 위치 (위)
-		add(rolledArea(), BorderLayout.CENTER);  // 주사위 및 굴리기 칸의 위치 (가운데)
+		add(keptArea(), BorderLayout.NORTH);  // 보관된 주사위 칸의 위치: 위
+		add(rolledArea(), BorderLayout.CENTER);  // 주사위 및 굴리기 칸의 위치: 중앙
 	}
 
 	// 보관된 주사위 영역

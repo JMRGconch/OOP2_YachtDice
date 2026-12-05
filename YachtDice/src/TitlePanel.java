@@ -33,21 +33,10 @@ public class TitlePanel extends JPanel {
 			}
 		});
 		
-		// 규칙 버튼 추가와 이벤트 처리
-		ruleBtn = new JButton("규칙");
-		ruleBtn.setSize(200, 30);
-		ruleBtn.setLocation(540, 440);
-		add(ruleBtn);
-		ruleBtn.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				frame.change("rulePanel");
-			}
-		});
-		
 		// 리더보드 버튼 추가와 이벤트 처리
 		lbBtn = new JButton("리더보드");
 		lbBtn.setSize(200, 30);
-		lbBtn.setLocation(540, 480);
+		lbBtn.setLocation(540, 440);
 		add(lbBtn);
 		lbBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -58,7 +47,7 @@ public class TitlePanel extends JPanel {
 		// 종료 버튼 추가와 이벤트 처리
 		exitBtn = new JButton("종료");
 		exitBtn.setSize(200, 30);
-		exitBtn.setLocation(540, 520);
+		exitBtn.setLocation(540, 480);
 		add(exitBtn);
 		exitBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
