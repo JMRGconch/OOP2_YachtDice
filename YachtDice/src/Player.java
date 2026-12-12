@@ -108,7 +108,12 @@ public class Player {
 
     // 주사위 굴릴 수 있는지 확인
     public boolean canRoll() {
-        return rollsLeft > 0;
+        return (rollsLeft > 0 && currentCount > 0);  // 남은 굴림 횟수가 0보다 크고, 현재 주사위 개수가 0보다 큰 경우에만 굴릴 수 있음
+    }
+
+    // 주사위 보관할 수 있는지 확인
+    public boolean canKeep() {
+        return currentCount > 0;                    // 현재 주사위 개수가 0보다 큰 경우에만 보관할 수 있음
     }
 
     // 현재 주사위 배열과 보관한 주사위 배열을 합친 배열을 반환 -> 족보별 점수 계산에 사용
