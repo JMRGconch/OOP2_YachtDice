@@ -6,24 +6,54 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 
 public class SkillPanel extends JPanel {
-	private static String[] SKILL_NAMES = {"주사위 변경", "추가 굴림", "6번째 주사위"};  // 스킬 칸 이름
+	private static final Skill[] SKILLS = Skill.values();  // 스킬 목록 (이름은 Skill.getName()에서 가져옴)
 
-	private JButton[] skillButtons;  // 스킬 버튼 (0: 주사위 변경, 1: 추가 굴림, 2: 미정)
+	private GameManager game;  // 게임 진행
+	private GamePanel gamePanel;  // 버튼을 누른 뒤 화면 전체를 갱신하기 위해 사용
 
-	public SkillPanel() {
+	private JButton[] skillButtons;  // 스킬 버튼 (0: 주사위 변경, 1: 추가 굴림, 2: 6번째 주사위)
+
+	public SkillPanel(GameManager game, GamePanel gamePanel) {
+		this.game = game;
+		this.gamePanel = gamePanel;
 		initUI();
+		addListeners();
 	}
 
 	// UI 배치
 	public void initUI() {
-		setLayout(new GridLayout(1, SKILL_NAMES.length, 20, 0));  // 1줄 × 3칸, 칸 사이 간격 20
-		setBorder(titledBorder("스킬"));
+		setLayout(new GridLayout(1, SKILLS.length, 20, 0));  // 1줄 × 3칸, 칸 사이 간격 20
+		setBorder(BorderFactory.createTitledBorder("스킬"));
 		setPreferredSize(new Dimension(760, 170));  // 화면 아래쪽 영역의 크기
 
-		skillButtons = new JButton[SKILL_NAMES.length];
-		for (int i = 0; i < SKILL_NAMES.length; i++) {
-			skillButtons[i] = skillButton(SKILL_NAMES[i]);
+		skillButtons = new JButton[SKILLS.length];
+		for (int i = 0; i < SKILLS.length; i++) {
+			skillButtons[i] = skillButton(SKILLS[i].getName());
 			add(skillButtons[i]);
+		}
+	}
+
+	// 스킬 버튼을 누르면 game의 스킬 메소드를 호출하고 화면을 갱신
+	private void addListeners() {
+		skillButtons[Skill.DICE_CHANGE.getIndex()].addActionListener(e -> {
+			game.useDiceChange();
+			gamePanel.refresh();
+		});
+		skillButtons[Skill.EXTRA_ROLL.getIndex()].addActionListener(e -> {
+			game.useExtraRoll();
+			gamePanel.refresh();
+		});
+		skillButtons[Skill.SIXTH_DIE.getIndex()].addActionListener(e -> {
+			game.useSixthDie();
+			gamePanel.refresh();
+		});
+	}
+
+	// 버튼마다 지금 쓸 수 있는지 확인해서 활성화
+	// (게임당 1번, 턴당 1개, 주사위 변경은 굴린 뒤에만, 6번째 주사위는 굴리기 전에만)
+	public void refresh() {
+		for (int i = 0; i < SKILLS.length; i++) {
+			skillButtons[i].setEnabled(game.canUseSkillNow(SKILLS[i]));
 		}
 	}
 
@@ -33,11 +63,5 @@ public class SkillPanel extends JPanel {
 		button.setFont(button.getFont().deriveFont(Font.BOLD, 18f));  // 글씨를 조금 크게
 		button.setFocusable(false);  // 나중에 키보드 조작(setupKeys)을 할 때 버튼이 포커스를 가져가지 않게 함
 		return button;
-	}
-
-	// 제목 테두리
-	private TitledBorder titledBorder(String title) {
-		TitledBorder border = BorderFactory.createTitledBorder(title);
-		return border;
 	}
 }
