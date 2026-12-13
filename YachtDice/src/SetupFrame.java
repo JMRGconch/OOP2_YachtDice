@@ -42,14 +42,19 @@ public class SetupFrame extends JFrame {
                 String p1Name = p1Field.getText().trim();
                 String p2Name = p2Field.getText().trim();
 
-                // 닉네임이 비어 있으면 기본으로 P1, P2로 설정
-                if (p1Name.isEmpty() || p2Name.isEmpty()) {
+                if (p1Name.isEmpty() || p2Name.isEmpty()) {     // 닉네임이 비어 있으면 기본으로 P1, P2로 설정
                     p1Name = "P1";
                     p2Name = "P2";
+                    onStartInGame(frame, p1Name, p2Name);  // 인게임 화면으로 넘어감
+                    dispose();  // SetupFrame 창 닫기
                 }
-
-				onStartInGame(frame, p1Name, p2Name);  // 인게임 화면으로 넘어감
-                dispose();  // SetupFrame 창 닫기
+                else if (p1Name.equals(p2Name)) {               // P1과 P2의 이름이 같은 경우
+                    JOptionPane.showMessageDialog(SetupFrame.this, "두 플레이어의 이름이 같습니다.", "이름이 같음", JOptionPane.WARNING_MESSAGE);
+                }
+                else {
+                    onStartInGame(frame, p1Name, p2Name);  // 인게임 화면으로 넘어감
+                    dispose();  // SetupFrame 창 닫기
+                }
             }
 		});
         buttonPanel.add(submitButton);
@@ -86,8 +91,15 @@ public class SetupFrame extends JFrame {
     }
 
     // 인게임 화면으로 넘어감
-    private void onStartInGame(MainFrame frame, String p1Name, String p2Name) {
+    public void onStartInGame(MainFrame frame, String p1Name, String p2Name) {
         gm.setPlayerNames(p1Name, p2Name);
+        clearFields();
         frame.change("gamePanel");     // gamePanel로 패널 변경
+    }
+
+    // 필드 초기화
+    public void clearFields() {
+        p1Field.setText("");
+        p2Field.setText("");
     }
 }
