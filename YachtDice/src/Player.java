@@ -1,5 +1,6 @@
-import java.util.EnumSet;
-import java.util.Arrays;
+// 플레이어 한 명의 게임 상태
+
+import java.util.*;
 
 public class Player {
     private String name;                                            // 플레이어의 이름
@@ -12,8 +13,16 @@ public class Player {
     private int keptCount;                                          // 보관된 주사위 개수
     private int rollsLeft;                                          // 남은 굴림 횟수
 
+    private static final int DICE_COUNT = 5;    // 매 턴 시작할 때 주사위 개수
+    private static final int MAX_DICE = 6;      // 6번째 주사위 스킬을 포함한 최대 개수
+
     // 초기 세팅
     public Player() {
+        scores = new int[Category.values().length];      // 족보 12개
+        filled = new boolean[Category.values().length];
+        skills = new boolean[Skill.values().length];     // 스킬 3개
+        currentDice = new int[MAX_DICE];
+        keptDice = new int[MAX_DICE];
         resetPlayer();              // 플레이어 정보 초기화
     }
 
@@ -24,7 +33,12 @@ public class Player {
 
     // 플레이어 이름 반환
     public String getName() {
-        return this.name;
+        return name;
+    }
+
+    // 족보 점수 반환 (점수판 표시용)
+    public int getScore(Category c) {
+        return scores[c.getIndex()];
     }
 
     // 채운 족보인지 확인
@@ -35,11 +49,7 @@ public class Player {
     // 점수 확정
     public void setScore(Category c, int score) {
         scores[c.getIndex()] = score;
-    }
-
-    // 점수 반환
-    public int getScore(Category c) {
-        return scores[c.getIndex()];
+        filled[c.getIndex()] = true;    // 채운 족보로 표시
     }
 
     // 에이스 ~ 식스 합계 (채운 것만)
@@ -80,7 +90,7 @@ public class Player {
         Arrays.fill(filled, false);  // filled 배열을 전부 false로 초기화
         Arrays.fill(skills, true);   // skills 배열을 전부 true로 초기화 
         Arrays.fill(scores, 0);      // scores 배열을 전부 0으로 초기화
-        currentCount = 0;            // 현재 주사위 개수 초기화
+        currentCount = DICE_COUNT;   // 현재 주사위 개수 초기화 (5개)
         keptCount = 0;               // 보관된 주사위 개수 초기화
         rollsLeft = 3;               // 남은 굴림 횟수 초기화
     }
@@ -140,11 +150,26 @@ public class Player {
         return allDice;
     }
 
+    // 굴릴 주사위만 반환 (화면 표시용, 복사본)
+    public int[] getCurrentDice() {
+        return Arrays.copyOf(currentDice, currentCount);
+    }
+
+    // 보관된 주사위만 반환 (화면 표시용, 복사본)
+    public int[] getKeptDice() {
+        return Arrays.copyOf(keptDice, keptCount);
+    }
+
+    // 남은 굴림 횟수 반환
+    public int getRollsLeft() {
+        return rollsLeft;
+    }
+
     // 다음 턴을 위해 현재 주사위와 보관된 주사위를 초기화하고, 굴림 횟수를 3으로 리셋
     public void resetForNextTurn() {
-        currentCount = 0;  // 현재 주사위 개수 초기화
-        keptCount = 0;     // 보관된 주사위 개수 초기화
-        rollsLeft = 3;     // 굴림 횟수 초기화
+        currentCount = DICE_COUNT;  // 현재 주사위 개수 초기화 (6번째 주사위도 여기서 사라짐)
+        keptCount = 0;              // 보관된 주사위 개수 초기화
+        rollsLeft = 3;              // 굴림 횟수 초기화
     }
 
     // [스킬 - 원하는 값 변경] 현재 주사위 중 하나 클릭 시 눈 1씩 증가 (6 -> 1)
@@ -160,7 +185,7 @@ public class Player {
 
     // [스킬 - 6번째 주사위] 현재 주사위 배열에 6번째 주사위 추가 (값은 1~6 랜덤)
     public void addSixthDie() {
-        if (currentCount < 6) {
+        if (currentCount + keptCount < MAX_DICE) {
             currentDice[currentCount++] = (int)(Math.random() * 6) + 1;  // 1~6 랜덤
         }
     }

@@ -1,16 +1,10 @@
 // GamePanel에 넣을 점수판 UI
 // 족보 이름 + 플레이어 2명의 점수 칸
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GridLayout;
+import java.awt.*;
+import java.awt.event.*;
 import java.util.EnumSet;
-
-import javax.swing.BorderFactory;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
+import javax.swing.*;
 
 public class ScoreBoardPanel extends JPanel {
 	private static final int PLAYER_COUNT = 2;  // 플레이어 수
@@ -22,10 +16,15 @@ public class ScoreBoardPanel extends JPanel {
 	private JLabel[] subtotalLabels;  // Ones~Sixes 합 칸
 	private JLabel[] totalLabels;  // 총점 칸
 
-	private GameManager gm;  // 게임 매니저 객체
+	private static final Color SELECTED_COLOR = new Color(255, 240, 180);  // 고른 족보 칸의 배경색
 
-	public ScoreBoardPanel(GameManager gm) {
-		this.gm = gm;
+	private GameManager game;  // 게임 진행
+	private GamePanel gamePanel;  // 칸을 누른 뒤 화면 전체를 갱신하기 위해 사용
+
+	public ScoreBoardPanel(GameManager game, GamePanel gamePanel) {
+		this.game = game;  // addScoreRow()에서 쓰므로 맨 먼저 저장
+		this.gamePanel = gamePanel;
+
 		setLayout(new GridLayout(ROW_COUNT, PLAYER_COUNT + 1));  // 15줄 × 3칸 (족보, P1, P2)
 		setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY, 2));  // 바깥 테두리
 		setBackground(Color.WHITE);
@@ -78,7 +77,56 @@ public class ScoreBoardPanel extends JPanel {
 		add(createCell(name, bottom, false));
 		for (int p = 0; p < PLAYER_COUNT; p++) {
 			scoreLabels[p][index] = createCell("", bottom, false);  // 처음에는 빈 칸
+			scoreLabels[p][index].setBackground(SELECTED_COLOR);  // 선택했을 때만 보이도록 refresh에서 setOpaque로 조절
 			add(scoreLabels[p][index]);
+
+			// 칸 클릭: 한 번 클릭하면 선택, 더블클릭하면 점수 확정
+			final int player = p;
+			scoreLabels[p][index].addMouseListener(new MouseAdapter() {
+				public void mouseClicked(MouseEvent e) {
+					Player clicked = (player == 0) ? game.getPlayer1() : game.getPlayer2();
+					if (clicked != game.getCurrentPlayer()) return;  // 상대 플레이어 칸은 무시
+					game.select(c);
+					if (e.getClickCount() == 2) game.confirm();
+					gamePanel.refresh();
+				}
+			});
+		}
+	}
+
+	// 점수판을 게임 상태에 맞게 다시 그림
+	// 확정 점수는 검은 글씨, 현재 플레이어의 미리보기 점수는 회색 글씨, 고른 족보는 배경색으로 표시
+	public void refresh() {
+		Player[] players = { game.getPlayer1(), game.getPlayer2() };
+
+		for (int p = 0; p < PLAYER_COUNT; p++) {
+			Player player = players[p];
+			boolean isCurrent = (player == game.getCurrentPlayer());
+
+			playerNameLabels[p].setText(isCurrent ? "▶ " + player.getName() : player.getName());  // 차례인 플레이어 표시
+
+			for (Category c : Category.values()) {
+				JLabel label = scoreLabels[p][c.getIndex()];
+				int preview = isCurrent ? game.getPreview(c) : -1;
+
+				if (player.isFilled(c)) {
+					label.setText(String.valueOf(player.getScore(c)));
+					label.setForeground(Color.BLACK);
+				}
+				else if (preview >= 0) {
+					label.setText(String.valueOf(preview));
+					label.setForeground(Color.GRAY);
+				}
+				else {
+					label.setText("");
+				}
+
+				label.setOpaque(isCurrent && c == game.getSelectedCategory());
+				label.repaint();  // setOpaque만 바꾸면 다시 그려지지 않을 수 있음
+			}
+
+			subtotalLabels[p].setText(String.valueOf(player.getOnesToSixes()));
+			totalLabels[p].setText(String.valueOf(player.getTotal()));  // 보너스 포함
 		}
 	}
 
@@ -92,21 +140,4 @@ public class ScoreBoardPanel extends JPanel {
 		return label;
 	}
 
-	// 화면을 다시 그림
-	public void refresh() {
-		for (int p = 0; p < PLAYER_COUNT; p++) {
-			Player player = (p == 0) ? gm.player1 : gm.player2;		// p = 0이면 player1, p = 1이면 player2
-			playerNameLabels[p].setText(player.getName());			// 이름 그리기
-
-			for (Category c : Category.values()) {
-				if (player.isFilled(c)) {	// 채운 족보이면 점수 표시
-					scoreLabels[p][c.getIndex()].setText(String.valueOf(player.getScore(c)));
-				} else {					// 채우지 않은 족보이면 빈 칸
-					scoreLabels[p][c.getIndex()].setText("");
-				}
-			}
-			subtotalLabels[p].setText(String.valueOf(player.getOnesToSixes()));
-			totalLabels[p].setText(String.valueOf(player.getTotal()));
-		}
-	}
 }

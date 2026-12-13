@@ -36,6 +36,7 @@ public class MainFrame extends JFrame {
 			setupFrame = new SetupFrame(this, gm);  // 이름 입력 창 띄움
 		}
 		else if (panelName.equals("gamePanel")) {
+			gamePanel.newGame();  // 게임 화면에 들어올 때마다 점수와 턴을 초기화
 			getContentPane().removeAll();  // 기존 패널을 없앰
 			gamePanel.refresh();
 			getContentPane().add(gamePanel);  // gamePanel로 패널 변경
