@@ -19,9 +19,9 @@ public class DicePanel extends JPanel {
 	public DicePanel(GameManager game, GamePanel gamePanel) {
 		// 주사위 이미지를 읽어서 diceIcons에 저장
 		for (int i = 1; i <= 6; i++) {
-			diceIcons[i] = new ImageIcon("images/" + i + ".png");
+			diceIcons[i] = new ImageIcon("YachtDice/images/" + i + ".png");
 		}
-		diceIcons[0] = new ImageIcon("images/물음표.png");
+		diceIcons[0] = new ImageIcon("YachtDice/images/물음표.png");
 		
 		this.game = game;
 		this.gamePanel = gamePanel;
