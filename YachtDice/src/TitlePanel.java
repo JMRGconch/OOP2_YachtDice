@@ -29,7 +29,7 @@ public class TitlePanel extends JPanel {
 		add(startBtn);
 		startBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				frame.change("gamePanel");
+				frame.change("setupFrame");
 			}
 		});
 		
@@ -55,4 +55,6 @@ public class TitlePanel extends JPanel {
 			}
 		});
 	}
+
+
 }
