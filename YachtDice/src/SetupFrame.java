@@ -91,8 +91,15 @@ public class SetupFrame extends JFrame {
     }
 
     // 인게임 화면으로 넘어감
-    private void onStartInGame(MainFrame frame, String p1Name, String p2Name) {
+    public void onStartInGame(MainFrame frame, String p1Name, String p2Name) {
         gm.setPlayerNames(p1Name, p2Name);
+        clearFields();
         frame.change("gamePanel");     // gamePanel로 패널 변경
+    }
+
+    // 필드 초기화
+    public void clearFields() {
+        p1Field.setText("");
+        p2Field.setText("");
     }
 }
