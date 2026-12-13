@@ -9,7 +9,6 @@ import javax.swing.*;
 public class GamePanel extends JPanel{
 	private MainFrame frame;  // MainFrame의 정보를 받음
 	private GameManager game;  // 게임 진행 (하위 패널들과 함께 사용)
-
 	private DicePanel dicePanel;  // 주사위 칸
 	private ScoreBoardPanel scoreBoardPanel;  // 점수판
 	private SkillPanel skillPanel;  // 스킬 칸
@@ -18,9 +17,9 @@ public class GamePanel extends JPanel{
 	private RulePanel rulePanel;  // 규칙 설명
 
 	// 생성자
-	public GamePanel(MainFrame frame) {
+	public GamePanel(MainFrame frame, GameManager gm) {
 		this.frame = frame;
-		game = new GameManager();
+		game = gm;
 
 		// 패널 사이의 간격을 10으로 설정
 		setLayout(new BorderLayout(10, 10));

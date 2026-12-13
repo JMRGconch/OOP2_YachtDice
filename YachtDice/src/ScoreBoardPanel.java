@@ -139,4 +139,5 @@ public class ScoreBoardPanel extends JPanel {
 		}
 		return label;
 	}
+
 }

@@ -3,18 +3,18 @@
 import java.util.*;
 
 public class Player {
+    private String name;                                            // 플레이어의 이름
+    private int[] scores = new int[Category.CAT_COUNT];             // 플레이어의 각 족보별 점수
+    private boolean[] filled = new boolean[Category.CAT_COUNT];     // 각 족보 채움 여부
+    private boolean[] skills = new boolean[Skill.SKILL_COUNT];      // 각 스킬 사용 가능 여부
+    private int[] currentDice = new int[5];                         // 현재 주사위 배열
+    private int currentCount;                                       // 현재 주사위 개수
+    private int[] keptDice = new int[5];                            // 보관된 주사위 배열
+    private int keptCount;                                          // 보관된 주사위 개수
+    private int rollsLeft;                                          // 남은 굴림 횟수
+
     private static final int DICE_COUNT = 5;    // 매 턴 시작할 때 주사위 개수
     private static final int MAX_DICE = 6;      // 6번째 주사위 스킬을 포함한 최대 개수
-
-    private String name;            // 플레이어의 이름
-    private int[] scores;           // 플레이어의 각 족보별 점수
-    private boolean[] filled;       // 각 족보 채움 여부
-    private boolean[] skills;       // 각 스킬 사용 가능 여부
-    private int[] currentDice;      // 현재 주사위 배열
-    private int currentCount;       // 현재 주사위 개수
-    private int[] keptDice;         // 보관된 주사위 배열
-    private int keptCount;          // 보관된 주사위 개수
-    private int rollsLeft;          // 남은 굴림 횟수
 
     // 초기 세팅
     public Player() {
@@ -128,7 +128,12 @@ public class Player {
 
     // 주사위 굴릴 수 있는지 확인
     public boolean canRoll() {
-        return rollsLeft > 0;
+        return (rollsLeft > 0 && currentCount > 0);  // 남은 굴림 횟수가 0보다 크고, 현재 주사위 개수가 0보다 큰 경우에만 굴릴 수 있음
+    }
+
+    // 주사위 보관할 수 있는지 확인
+    public boolean canKeep() {
+        return currentCount > 0;                    // 현재 주사위 개수가 0보다 큰 경우에만 보관할 수 있음
     }
 
     // 현재 주사위 배열과 보관한 주사위 배열을 합친 배열을 반환 -> 족보별 점수 계산에 사용
