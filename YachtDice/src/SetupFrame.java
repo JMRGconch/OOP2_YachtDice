@@ -42,9 +42,16 @@ public class SetupFrame extends JFrame {
                 String p1Name = p1Field.getText().trim();
                 String p2Name = p2Field.getText().trim();
 
-                if (p1Name.isEmpty() || p2Name.isEmpty()) {     // 닉네임이 비어 있으면 기본으로 P1, P2로 설정
-                    p1Name = "P1";
-                    p2Name = "P2";
+                // 닉네임 필드가 비어져 있으면
+                if (p1Name.isEmpty() || p2Name.isEmpty()) {
+                    if (p1Name.isEmpty()) {
+                        if (gm.getPlayer1().getName().isEmpty()) p1Name = "P1";     // 기존에 저장된 이름이 존재하지 않을 시 P1
+                        else p1Name = gm.getPlayer1().getName();                    // 기존에 저장된 이름이 존재할 시 그 이름 사용
+                    }
+                    if (p2Name.isEmpty()) {
+                        if (gm.getPlayer2().getName().isEmpty()) p2Name = "P2";
+                        else p2Name = gm.getPlayer2().getName();
+                    }
                     onStartInGame(frame, p1Name, p2Name);  // 인게임 화면으로 넘어감
                     dispose();  // SetupFrame 창 닫기
                 }
