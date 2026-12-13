@@ -6,7 +6,12 @@ import javax.swing.*;
 
 public class DicePanel extends JPanel {
 	private static final int DICE_COUNT = 6;  // 6번째 주사위까지 칸을 만들어 두고, 쓰지 않을 때는 숨김
+	private static final int ROLL_DELAY = 1000;  // 굴리는 애니메이션 시간 (1초)
 	private final ImageIcon[] diceIcons = new ImageIcon[7];  // diceIcons[1] ~ [6]은 주사위 눈, [0]은 물음표
+	private ImageIcon rollingIcon;  // 굴리는 동안 보여 줄 애니메이션 (주사위굴림.gif)
+
+	private boolean rolling = false;  // 지금 주사위가 굴러가는 중인지 (true인 1초 동안은 결과를 숨기고 조작을 막음)
+	private Timer rollTimer;  // 1초 뒤에 결과를 보여 주는 타이머 (javax.swing.Timer)
 	
 	private GameManager game;  // 게임 진행
 	private GamePanel gamePanel;  // 버튼을 누른 뒤 화면 전체를 갱신하기 위해 사용
@@ -19,9 +24,17 @@ public class DicePanel extends JPanel {
 	public DicePanel(GameManager game, GamePanel gamePanel) {
 		// 주사위 이미지를 읽어서 diceIcons에 저장
 		for (int i = 1; i <= 6; i++) {
-			diceIcons[i] = new ImageIcon("YachtDice/images/" + i + ".png");
+			diceIcons[i] = loadIcon(i + ".png");
 		}
-		diceIcons[0] = new ImageIcon("YachtDice/images/물음표.png");
+		diceIcons[0] = loadIcon("물음표.png");
+		rollingIcon = loadIcon("주사위굴림.gif");
+
+		// 1초 뒤에 한 번만 실행: 굴림 상태를 끝내고 화면을 갱신해서 결과 이미지를 보여 줌
+		rollTimer = new Timer(ROLL_DELAY, e -> {
+			rolling = false;
+			gamePanel.refresh();
+		});
+		rollTimer.setRepeats(false);
 		
 		this.game = game;
 		this.gamePanel = gamePanel;
@@ -32,13 +45,32 @@ public class DicePanel extends JPanel {
 		addListeners();
 	}
 
+	// 이미지 파일을 읽어 옴
+	// Eclipse는 YachtDice 폴더에서, 터미널은 저장소 최상위 폴더에서 실행할 수 있으므로 두 경로를 모두 확인
+	private ImageIcon loadIcon(String fileName) {
+		String[] folders = { "images/", "YachtDice/images/" };
+		for (String folder : folders) {
+			java.io.File file = new java.io.File(folder + fileName);
+			if (file.exists()) return new ImageIcon(file.getPath());
+		}
+		System.err.println("이미지를 찾을 수 없음: " + fileName);  // 경로 문제를 바로 알 수 있게 출력
+		return new ImageIcon();
+	}
+
 	// 버튼을 누르면 game의 메소드를 호출하고 화면을 갱신
 	private void addListeners() {
 		rollButton.addActionListener(e -> {
-			game.rollDice();
-			gamePanel.refresh();
+			if (rolling) return;
+			// 주사위 값은 버튼을 누른 이 순간에 정해지고, 화면에는 1초 뒤에 보여 줌
+			if (!game.rollDice()) return;
+			rolling = true;
+			SoundPlayer.play("주사위소리.mp3");  // 주사위 굴리는 소리
+			if (rollingIcon.getImage() != null) rollingIcon.getImage().flush();  // GIF를 첫 장면부터 다시 재생
+			gamePanel.refresh();  // 굴리는 주사위 칸에 GIF 표시, 버튼들 비활성화
+			rollTimer.restart();
 		});
 		confirmChangeButton.addActionListener(e -> {
+			if (rolling) return;
 			game.confirmDiceChange();
 			gamePanel.refresh();
 		});
@@ -48,14 +80,16 @@ public class DicePanel extends JPanel {
 
 			// 굴린 주사위 클릭: 변경 모드면 눈 +1, 아니면 보관
 			rolledButtons[i].addActionListener(e -> {
-				if (game.isChangeMode()) game.changeDiceValue(index);
-				else game.keepDice(index);
+				if (gamePanel.isInputBlocked()) return;  // 굴러가는 중이거나 게임이 끝났으면 누를 수 없음
+				boolean done = game.isChangeMode() ? game.changeDiceValue(index) : game.keepDice(index);
+				if (done) SoundPlayer.play("주사위클릭.mp3");  // 실제로 보관/변경되었을 때만 소리
 				gamePanel.refresh();
 			});
 
 			// 보관된 주사위 클릭: 다시 굴릴 주사위로
 			keptButtons[i].addActionListener(e -> {
-				game.releaseDice(index);
+				if (gamePanel.isInputBlocked()) return;  // 굴러가는 중이거나 게임이 끝났으면 누를 수 없음
+				if (game.releaseDice(index)) SoundPlayer.play("주사위클릭.mp3");  // 실제로 보관 해제되었을 때만 소리
 				gamePanel.refresh();
 			});
 		}
@@ -73,7 +107,10 @@ public class DicePanel extends JPanel {
 			keptButtons[i].setVisible(i < total);
 
 			// 이전 턴의 값이 배열에 남아 있으므로, 이번 턴에 굴리기 전에는 ?로 표시
-			if (i < current.length) setDie(rolledButtons[i], game.hasRolled() ? current[i] : -1);
+			if (i < current.length) {
+				if (rolling) setRolling(rolledButtons[i]);  // 굴러가는 중이면 GIF
+				else setDie(rolledButtons[i], game.hasRolled() ? current[i] : -1);
+			}
 			else clearDie(rolledButtons[i]);
 
 			if (i < kept.length) setDie(keptButtons[i], kept[i]);
@@ -87,8 +124,21 @@ public class DicePanel extends JPanel {
 		}
 
 		rollButton.setText("굴리기 (" + p.getRollsLeft() + ")");
-		rollButton.setEnabled(p.canRoll() && current.length > 0 && !game.isChangeMode());
-		confirmChangeButton.setEnabled(game.isChangeMode());
+		rollButton.setEnabled(!rolling && !game.isGameOver() && p.canRoll() && current.length > 0 && !game.isChangeMode());
+		confirmChangeButton.setEnabled(!rolling && game.isChangeMode());
+	}
+
+	// 지금 주사위가 굴러가는 중인지 (GamePanel, SkillPanel, ScoreBoardPanel에서 조작을 막을 때 사용)
+	public boolean isRolling() {
+		return rolling;
+	}
+
+	// 주사위 칸에 굴리는 GIF를 넣음
+	// 비활성화된 버튼은 아이콘이 회색 정지 그림으로 바뀌므로, 활성화 상태로 두고 리스너에서 클릭을 막음
+	private void setRolling(JButton button) {
+		button.setIcon(rollingIcon);
+		button.setText("");
+		button.setEnabled(true);
 	}
 
 	// 주사위 칸에 주사위 눈 이미지를 넣음. 1~6이 아닌 값(굴리기 전 등)은 모두 물음표로 표시

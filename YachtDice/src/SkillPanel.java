@@ -53,7 +53,7 @@ public class SkillPanel extends JPanel {
 	// (게임당 1번, 턴당 1개, 주사위 변경은 굴린 뒤에만, 6번째 주사위는 굴리기 전에만)
 	public void refresh() {
 		for (int i = 0; i < SKILLS.length; i++) {
-			skillButtons[i].setEnabled(game.canUseSkillNow(SKILLS[i]));
+			skillButtons[i].setEnabled(!gamePanel.isInputBlocked() && game.canUseSkillNow(SKILLS[i]));  // 굴러가는 중에는 사용 불가
 		}
 	}
 

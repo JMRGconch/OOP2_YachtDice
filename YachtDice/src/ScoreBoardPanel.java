@@ -1,5 +1,6 @@
 // GamePanel에 넣을 점수판 UI
 // 족보 이름 + 플레이어 2명의 점수 칸
+// ResultPanel에서도 같은 점수판을 사용함 (gamePanel을 null로 넘기면 클릭할 수 없는 결과 화면용 점수판)
 
 import java.awt.*;
 import java.awt.event.*;
@@ -19,7 +20,7 @@ public class ScoreBoardPanel extends JPanel {
 	private static final Color SELECTED_COLOR = new Color(255, 240, 180);  // 고른 족보 칸의 배경색
 
 	private GameManager game;  // 게임 진행
-	private GamePanel gamePanel;  // 칸을 누른 뒤 화면 전체를 갱신하기 위해 사용
+	private GamePanel gamePanel;  // 칸을 누른 뒤 화면 전체를 갱신하기 위해 사용 (결과 화면용이면 null)
 
 	public ScoreBoardPanel(GameManager game, GamePanel gamePanel) {
 		this.game = game;  // addScoreRow()에서 쓰므로 맨 먼저 저장
@@ -84,11 +85,13 @@ public class ScoreBoardPanel extends JPanel {
 			final int player = p;
 			scoreLabels[p][index].addMouseListener(new MouseAdapter() {
 				public void mouseClicked(MouseEvent e) {
+					if (gamePanel == null) return;  // 결과 화면의 점수판은 클릭해도 아무 일도 없음
 					Player clicked = (player == 0) ? game.getPlayer1() : game.getPlayer2();
 					if (clicked != game.getCurrentPlayer()) return;  // 상대 플레이어 칸은 무시
+					if (gamePanel.isInputBlocked()) return;  // 주사위가 굴러가는 중이거나 게임이 끝났으면 무시
 					game.select(c);
-					if (e.getClickCount() == 2) game.confirm();
-					gamePanel.refresh();
+					if (e.getClickCount() == 2) gamePanel.confirmScore();  // 점수 확정 + 족보 채우기 소리
+					else gamePanel.refresh();
 				}
 			});
 		}
@@ -101,7 +104,7 @@ public class ScoreBoardPanel extends JPanel {
 
 		for (int p = 0; p < PLAYER_COUNT; p++) {
 			Player player = players[p];
-			boolean isCurrent = (player == game.getCurrentPlayer());
+			boolean isCurrent = (player == game.getCurrentPlayer()) && !game.isGameOver();  // 게임이 끝나면 차례 표시와 선택 칸을 숨김
 
 			playerNameLabels[p].setText(isCurrent ? "▶ " + player.getName() : player.getName());  // 차례인 플레이어 표시
 
@@ -128,6 +131,28 @@ public class ScoreBoardPanel extends JPanel {
 			subtotalLabels[p].setText(String.valueOf(player.getOnesToSixes()) + " / 63");
 			totalLabels[p].setText(String.valueOf(player.getTotal()));  // 보너스 포함
 		}
+	}
+
+	// 결과 화면에서만 사용함, 이긴 사람의 점수판을 강조
+	public void highlightWinner(Player winner) {
+		Player[] players = { game.getPlayer1(), game.getPlayer2() };
+
+		for (int p = 0; p < PLAYER_COUNT; p++) {
+			boolean win = (players[p] == winner);
+			setHighlight(playerNameLabels[p], win);
+			for (JLabel label : scoreLabels[p]) {
+				setHighlight(label, win);
+			}
+			setHighlight(subtotalLabels[p], win);
+			setHighlight(totalLabels[p], win);
+		}
+	}
+
+	// 칸 하나의 강조 여부를 바꿈 (JLabel은 setOpaque(true)일 때만 배경색이 보임)
+	private void setHighlight(JLabel label, boolean on) {
+		label.setBackground(SELECTED_COLOR);
+		label.setOpaque(on);
+		label.repaint();
 	}
 
 	// 칸 하나를 같은 모양으로 만듦 (bottom: 아래 선 두께, bold: 굵은 글씨 여부)
