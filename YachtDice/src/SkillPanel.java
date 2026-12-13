@@ -64,4 +64,5 @@ public class SkillPanel extends JPanel {
 		button.setFocusable(false);  // 나중에 키보드 조작(setupKeys)을 할 때 버튼이 포커스를 가져가지 않게 함
 		return button;
 	}
+	
 }
