@@ -1,81 +1,58 @@
 import java.awt.*;
 import javax.swing.*;
+import java.awt.event.*;
 
 public class TitlePanel extends JPanel {
 	private MainFrame frame;
+	private JLabel titleLabel;
 	private JButton startBtn;
-	private JButton helpBtn;
+	private JButton ruleBtn;
 	private JButton lbBtn;
 	private JButton exitBtn;
 	
 	public TitlePanel(MainFrame frame) {
 		this.frame = frame;
-		initTitleUI();
-	}
-	
-	// 화면 구성 (제목, 버튼)
-	private void initTitleUI() {
-		setLayout(new BorderLayout(10, 0));  // 왼쪽 점수판과 오른쪽 영역 사이 간격 10
-		add(TitleArea(), BorderLayout.NORTH);  // 제목 영역
-		add(ButtonArea(), BorderLayout.CENTER);  // 버튼 영역
-	}
-	
-	// 제목 라벨
-	private JLabel TitleArea() {
-		JLabel titleLabel = new JLabel("스킬 요트", SwingConstants.CENTER);
-		titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, 100f));
-		titleLabel.setBorder(BorderFactory.createEmptyBorder(80, 0, 50, 0));  // 글자 위아래 여백
-		return titleLabel;
-	}
-
-	// 버튼 하나를 같은 모양으로 만듦
-	private JButton MyButton(String name) {
-		JButton button = new JButton(name);
-		button.setFont(button.getFont().deriveFont(Font.BOLD, 18f));  // 글씨를 조금 크게
-		button.setFocusable(false);  // 나중에 키보드 조작(setupKeys)을 할 때 버튼이 포커스를 가져가지 않게 함
-		return button;
-	}
-	
-	// 버튼 영역
-	private JPanel ButtonArea() {
-		JPanel buttonPanel = new JPanel(new GridLayout(4, 1, 0, 20));  // 버튼 4개를 세로로 배치, 버튼 사이 간격 20
-		buttonPanel.setBorder(BorderFactory.createEmptyBorder(50, 550, 100, 550));  // 버튼 좌우 여백
-
-		startBtn = MyButton("게임 시작");
-		helpBtn = MyButton("도움말");
-		lbBtn = MyButton("리더보드");
-		exitBtn = MyButton("종료");
+		setLayout(null);
 		
-		buttonPanel.add(startBtn);
-		buttonPanel.add(helpBtn);
-		buttonPanel.add(lbBtn);
-		buttonPanel.add(exitBtn);
+		// 제목 라벨 추가
+		titleLabel = new JLabel("스킬 요트");
+		titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, 80f));
+		int titleWidth = titleLabel.getPreferredSize().width;  // 타이틀 폰트의 넓이 저장
+		int titleHeight = titleLabel.getPreferredSize().height;  // 타이틀 폰트의 높이 저장
+		titleLabel.setBounds((1280-titleWidth)/2, 150, 1280, titleHeight);  // 폰트 위치 설정
+		add(titleLabel);
 		
-		startBtn.addActionListener(e -> onStartSetup());
-		helpBtn.addActionListener(e -> onHelp());
-		lbBtn.addActionListener(e -> onLeaderboard());
-		exitBtn.addActionListener(e -> onExit());
+		// 시작 버튼 추가와 이벤트 처리
+		startBtn = new JButton("게임 시작");
+		startBtn.setSize(200, 30);
+		startBtn.setLocation(540, 400);
+		add(startBtn);
+		startBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				frame.change("gamePanel");
+			}
+		});
 		
-		return buttonPanel;
-	}
-	
-	// 게임 시작 버튼 처리
-	private void onStartSetup() {
+		// 리더보드 버튼 추가와 이벤트 처리
+		lbBtn = new JButton("리더보드");
+		lbBtn.setSize(200, 30);
+		lbBtn.setLocation(540, 440);
+		add(lbBtn);
+		lbBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				frame.change("lbPanel");
+			}
+		});
 		
-	}
-	
-	// 도움말 버튼 처리
-	private void onHelp() {
-		
-	}
-	
-	// 리더보드 버튼 처리
-	private void onLeaderboard() {
-		
-	}
-	
-	// 종료 버튼 처리
-	private void onExit() {
-		
+		// 종료 버튼 추가와 이벤트 처리
+		exitBtn = new JButton("종료");
+		exitBtn.setSize(200, 30);
+		exitBtn.setLocation(540, 480);
+		add(exitBtn);
+		exitBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				System.exit(0);  // 프로그램 종료
+			}
+		});
 	}
 }
