@@ -24,6 +24,7 @@ public class MainFrame extends JFrame {
 		lbPanel = new LbPanel(this, gm);
 		
 		change("titlePanel");  // titlePanel을 초기 화면으로
+		//change("resultPanel");	// 테스트용
 		setVisible(true);
 	}
 	
@@ -43,6 +44,7 @@ public class MainFrame extends JFrame {
 		}
 		else if (panelName.equals("resultPanel")) {
 			getContentPane().removeAll();  // 기존 패널을 없앰
+			resultPanel.showResult();
 			getContentPane().add(resultPanel);  // resultPanel로 패널 변경
 		}
 		else {
