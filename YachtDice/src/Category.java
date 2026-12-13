@@ -30,4 +30,7 @@ public enum Category {
     public int getIndex() {
         return this.categoryIndex;
     }
+
+    // 족보 개수
+    public final static int CAT_COUNT = Category.values().length;
 }
