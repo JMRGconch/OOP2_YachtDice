@@ -4,6 +4,8 @@
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -17,6 +19,7 @@ import javax.swing.SwingConstants;
 
 public class GamePanel extends JPanel{
 	private MainFrame frame;  // MainFrame의 정보를 받음
+	private GameManager gm;  // 게임 매니저 객체
 	
 	private DicePanel dicePanel;  // 주사위 칸
 	private ScoreBoardPanel scoreBoardPanel;  // 점수판
@@ -28,15 +31,16 @@ public class GamePanel extends JPanel{
 	private int nowTurn = 1;  // 현재 턴
 	
 	// 생성자
-	public GamePanel(MainFrame frame) {
+	public GamePanel(MainFrame frame, GameManager gm) {
 		this.frame = frame;
+		this.gm = gm;
 		
 		// 패널 사이의 간격을 10으로 설정
 		setLayout(new BorderLayout(10, 10));
 		// 화면 가장자리 여백
 		setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));  
 		
-		scoreBoardPanel = new ScoreBoardPanel();
+		scoreBoardPanel = new ScoreBoardPanel(gm);
 		dicePanel = new DicePanel();
 		skillPanel = new SkillPanel();
 		turnLabel = new JLabel("턴  " + nowTurn + " / 12", SwingConstants.CENTER);
@@ -61,4 +65,11 @@ public class GamePanel extends JPanel{
 		add(rightPanel, BorderLayout.EAST);  // rightPanel을 화면 오른쪽에 추가
 	}
 
+	// 화면 패널 초기화
+	public void refresh() {
+		scoreBoardPanel.refresh();  // 점수판 갱신
+		//dicePanel.refresh();  // 주사위 갱신
+		//skillPanel.refresh();  // 스킬 갱신
+		turnLabel.setText("턴  " + nowTurn + " / 12");  // 턴 수 갱신
+	}
 }

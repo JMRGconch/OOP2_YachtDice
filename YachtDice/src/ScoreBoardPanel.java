@@ -22,7 +22,10 @@ public class ScoreBoardPanel extends JPanel {
 	private JLabel[] subtotalLabels;  // Ones~Sixes 합 칸
 	private JLabel[] totalLabels;  // 총점 칸
 
-	public ScoreBoardPanel() {
+	private GameManager gm;  // 게임 매니저 객체
+
+	public ScoreBoardPanel(GameManager gm) {
+		this.gm = gm;
 		setLayout(new GridLayout(ROW_COUNT, PLAYER_COUNT + 1));  // 15줄 × 3칸 (족보, P1, P2)
 		setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY, 2));  // 바깥 테두리
 		setBackground(Color.WHITE);
@@ -87,5 +90,23 @@ public class ScoreBoardPanel extends JPanel {
 			label.setFont(label.getFont().deriveFont(Font.BOLD));
 		}
 		return label;
+	}
+
+	// 화면을 다시 그림
+	public void refresh() {
+		for (int p = 0; p < PLAYER_COUNT; p++) {
+			Player player = (p == 0) ? gm.player1 : gm.player2;		// p = 0이면 player1, p = 1이면 player2
+			playerNameLabels[p].setText(player.getName());			// 이름 그리기
+
+			for (Category c : Category.values()) {
+				if (player.isFilled(c)) {	// 채운 족보이면 점수 표시
+					scoreLabels[p][c.getIndex()].setText(String.valueOf(player.getScore(c)));
+				} else {					// 채우지 않은 족보이면 빈 칸
+					scoreLabels[p][c.getIndex()].setText("");
+				}
+			}
+			subtotalLabels[p].setText(String.valueOf(player.getOnesToSixes()));
+			totalLabels[p].setText(String.valueOf(player.getTotal()));
+		}
 	}
 }

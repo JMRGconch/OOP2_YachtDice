@@ -21,4 +21,7 @@ public enum Skill {
     public int getIndex() {
         return this.skillIndex;
     }
+
+    // 스킬 개수
+    public final static int SKILL_COUNT = Skill.values().length;
 }

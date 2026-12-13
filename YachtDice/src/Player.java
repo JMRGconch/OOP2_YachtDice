@@ -2,15 +2,15 @@ import java.util.EnumSet;
 import java.util.Arrays;
 
 public class Player {
-    private String name;            // 플레이어의 이름
-    private int[] scores;           // 플레이어의 각 족보별 점수
-    private boolean[] filled;       // 각 족보 채움 여부
-    private boolean[] skills;       // 각 스킬 사용 가능 여부
-    private int[] currentDice;      // 현재 주사위 배열
-    private int currentCount;       // 현재 주사위 개수
-    private int[] keptDice;         // 보관된 주사위 배열
-    private int keptCount;          // 보관된 주사위 개수
-    private int rollsLeft;          // 남은 굴림 횟수
+    private String name;                                            // 플레이어의 이름
+    private int[] scores = new int[Category.CAT_COUNT];             // 플레이어의 각 족보별 점수
+    private boolean[] filled = new boolean[Category.CAT_COUNT];     // 각 족보 채움 여부
+    private boolean[] skills = new boolean[Skill.SKILL_COUNT];      // 각 스킬 사용 가능 여부
+    private int[] currentDice = new int[5];                         // 현재 주사위 배열
+    private int currentCount;                                       // 현재 주사위 개수
+    private int[] keptDice = new int[5];                            // 보관된 주사위 배열
+    private int keptCount;                                          // 보관된 주사위 개수
+    private int rollsLeft;                                          // 남은 굴림 횟수
 
     // 초기 세팅
     public Player() {
@@ -22,6 +22,11 @@ public class Player {
         this.name = name;
     }
 
+    // 플레이어 이름 반환
+    public String getName() {
+        return this.name;
+    }
+
     // 채운 족보인지 확인
     public boolean isFilled(Category c) {
         return filled[c.getIndex()];
@@ -30,6 +35,11 @@ public class Player {
     // 점수 확정
     public void setScore(Category c, int score) {
         scores[c.getIndex()] = score;
+    }
+
+    // 점수 반환
+    public int getScore(Category c) {
+        return scores[c.getIndex()];
     }
 
     // 에이스 ~ 식스 합계 (채운 것만)
