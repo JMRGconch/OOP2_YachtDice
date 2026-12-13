@@ -39,12 +39,12 @@ public class MainFrame extends JFrame {
 		else if (panelName.equals("gamePanel")) {
 			gamePanel.newGame();  // 게임 화면에 들어올 때마다 점수와 턴을 초기화
 			getContentPane().removeAll();  // 기존 패널을 없앰
-			gamePanel.refresh();
+			gamePanel.refresh();			// 플레이어 이름 정보를 받은 상태에서 화면을 다시 그리기
 			getContentPane().add(gamePanel);  // gamePanel로 패널 변경
 		}
 		else if (panelName.equals("resultPanel")) {
 			getContentPane().removeAll();  // 기존 패널을 없앰
-			resultPanel.showResult();
+			resultPanel.showResult();			// 승자 정보를 받은 상태에서 화면을 다시 그리기
 			getContentPane().add(resultPanel);  // resultPanel로 패널 변경
 		}
 		else {
