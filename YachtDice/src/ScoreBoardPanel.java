@@ -53,7 +53,7 @@ public class ScoreBoardPanel extends JPanel {
 		// 소계 줄 (아래에 굵은 선)
 		add(createCell("Ones~Sixes 합", 2, true));
 		for (int p = 0; p < PLAYER_COUNT; p++) {
-			subtotalLabels[p] = createCell("0", 2, false);
+			subtotalLabels[p] = createCell("0 / 63", 2, false);
 			add(subtotalLabels[p]);
 		}
 
@@ -128,7 +128,7 @@ public class ScoreBoardPanel extends JPanel {
 				label.repaint();  // setOpaque만 바꾸면 다시 그려지지 않을 수 있음
 			}
 
-			subtotalLabels[p].setText(String.valueOf(player.getOnesToSixes()));
+			subtotalLabels[p].setText(String.valueOf(player.getOnesToSixes()) + " / 63");
 			totalLabels[p].setText(String.valueOf(player.getTotal()));  // 보너스 포함
 		}
 	}
