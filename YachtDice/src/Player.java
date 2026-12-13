@@ -3,24 +3,24 @@
 import java.util.*;
 
 public class Player {
-    private String name;                                            // 플레이어의 이름
-    private int[] scores = new int[Category.CAT_COUNT];             // 플레이어의 각 족보별 점수
-    private boolean[] filled = new boolean[Category.CAT_COUNT];     // 각 족보 채움 여부
-    private boolean[] skills = new boolean[Skill.SKILL_COUNT];      // 각 스킬 사용 가능 여부
-    private int[] currentDice = new int[5];                         // 현재 주사위 배열
-    private int currentCount;                                       // 현재 주사위 개수
-    private int[] keptDice = new int[5];                            // 보관된 주사위 배열
-    private int keptCount;                                          // 보관된 주사위 개수
-    private int rollsLeft;                                          // 남은 굴림 횟수
+    private String name;            // 플레이어의 이름
+    private int[] scores;           // 플레이어의 각 족보별 점수
+    private boolean[] filled;       // 각 족보 채움 여부
+    private boolean[] skills;       // 각 스킬 사용 가능 여부
+    private int[] currentDice;      // 현재 주사위 배열
+    private int currentCount;       // 현재 주사위 개수
+    private int[] keptDice;         // 보관된 주사위 배열
+    private int keptCount;          // 보관된 주사위 개수
+    private int rollsLeft;          // 남은 굴림 횟수
 
     private static final int DICE_COUNT = 5;    // 매 턴 시작할 때 주사위 개수
     private static final int MAX_DICE = 6;      // 6번째 주사위 스킬을 포함한 최대 개수
 
     // 초기 세팅
     public Player() {
-        scores = new int[Category.values().length];      // 족보 12개
-        filled = new boolean[Category.values().length];
-        skills = new boolean[Skill.values().length];     // 스킬 3개
+        scores = new int[Category.CAT_COUNT];      // 족보 12개
+        filled = new boolean[Category.CAT_COUNT];
+        skills = new boolean[Skill.SKILL_COUNT];     // 스킬 3개
         currentDice = new int[MAX_DICE];
         keptDice = new int[MAX_DICE];
         resetPlayer();              // 플레이어 정보 초기화
