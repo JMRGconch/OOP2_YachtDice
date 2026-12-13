@@ -15,7 +15,7 @@ public class RulePanel extends JPanel {
 			+ "[Sixes]\n6이 나온 주사위 눈의 총합\n\n"
 			+ "Ones~Sixes의 합이 63 이상이면\n보너스 35점\n\n"
 			+ "[Choice]\n주사위 눈 5개의 총합\n\n"
-			+ "[4 of a Kind]\n동일한 주사위 눈이 4개 이상일 때\n주사위 눈 4개의 총합\n"
+			+ "[4 of a Kind]\n동일한 주사위 눈이 4개 이상일 때\n주사위 눈 5개의 총합\n"
 			+ "[Full House]\n동일한 주사위 눈 한 종류가 3개, 다른\n종류가 2개일 때 주사위 눈 5개의 총합\n"
 			+ "[Small Straight]\n이어지는 주사위 눈이 4개 이상일 때\n고정 15점\n"
 			+ "[Large Straight]\n이어지는 주사위 눈이 5개일 때 고정 30점\n"
@@ -25,7 +25,7 @@ public class RulePanel extends JPanel {
 
 	public RulePanel() {
 		setLayout(new BorderLayout());
-		setBorder(titledBorder("규칙"));
+		setBorder(BorderFactory.createTitledBorder("규칙"));
 		ruleText = textSetting(RULE);
 		add(ruleText, BorderLayout.CENTER);
 	}
@@ -39,11 +39,5 @@ public class RulePanel extends JPanel {
 		area.setFont(area.getFont().deriveFont(12f));
 		area.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));  // 안쪽 여백
 		return area;
-	}
-
-	// 제목 테두리
-	private TitledBorder titledBorder(String title) {
-		TitledBorder border = BorderFactory.createTitledBorder(title);
-		return border;
 	}
 }
