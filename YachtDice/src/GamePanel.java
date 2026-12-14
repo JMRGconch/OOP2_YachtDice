@@ -16,6 +16,10 @@ public class GamePanel extends JPanel{
 	private JLabel turnLabel;  // 턴 수
 	private RulePanel rulePanel;  // 규칙 설명
 
+	private static final int END_DELAY = 2000;  // 마지막 족보를 채운 뒤 결과 화면으로 넘어가기까지의 시간 (2초)
+	private boolean ending = false;  // 게임이 끝나 결과 화면으로 넘어가기를 기다리는 중인지
+	private Timer endTimer;  // 2초 뒤에 결과 화면으로 넘기는 타이머 (javax.swing.Timer)
+
 	// 생성자
 	public GamePanel(MainFrame frame, GameManager gm) {
 		this.frame = frame;
@@ -51,12 +55,18 @@ public class GamePanel extends JPanel{
 		rightPanel.setPreferredSize(new Dimension(240, 0));  // 오른쪽 열의 너비
 		add(rightPanel, BorderLayout.EAST);  // rightPanel을 화면 오른쪽에 추가
 
+		// 2초 뒤에 한 번만 실행: 결과 화면으로 넘어감
+		endTimer = new Timer(END_DELAY, e -> frame.change("resultPanel"));
+		endTimer.setRepeats(false);
+
 		setupKeys();
 		refresh();
 	}
 
 	// 새 게임 시작 (게임 화면으로 들어올 때 MainFrame에서 호출)
 	public void newGame() {
+		ending = false;
+		endTimer.stop();
 		game.reset();
 		refresh();
 	}
@@ -69,13 +79,38 @@ public class GamePanel extends JPanel{
 	// 화면 전체를 게임 상태에 맞게 다시 그림
 	public void refresh() {
 		if (game.isGameOver()) {
-			frame.change("resultPanel");  // 12턴이 끝나면 결과 화면으로
+			// 12턴이 끝나면 마지막 점수판을 2초 동안 보여 준 뒤 결과 화면으로
+			if (!ending) {
+				ending = true;
+				turnLabel.setText("게임 종료");
+				dicePanel.refresh();
+				scoreBoardPanel.refresh();
+				skillPanel.refresh();
+				endTimer.restart();
+			}
 			return;
 		}
 		turnLabel.setText("턴  " + game.getCurrentTurn() + " / " + GameManager.MAX_TURN);
 		dicePanel.refresh();
-		scoreBoardPanel.refresh();
+		if (!isRolling()) scoreBoardPanel.refresh();  // 굴러가는 동안에는 미리보기 점수로 결과가 드러나지 않게 갱신하지 않음
 		skillPanel.refresh();
+	}
+
+	// 주사위가 굴러가는 중인지 (이 동안에는 키보드, 점수판, 스킬 조작을 막음)
+	public boolean isRolling() {
+		return dicePanel.isRolling();
+	}
+
+	// 지금 조작을 막아야 하는지 (주사위가 굴러가는 중이거나, 게임이 끝나 결과 화면을 기다리는 중)
+	public boolean isInputBlocked() {
+		return isRolling() || ending;
+	}
+
+	// 고른 족보로 점수를 확정 (엔터 키, 점수판 더블클릭에서 호출)
+	public void confirmScore() {
+		if (isInputBlocked()) return;
+		if (game.confirm()) SoundPlayer.play("족보채우기.mp3");  // 족보를 채웠을 때만 소리
+		refresh();
 	}
 
 	// 방향키(위, 아래)로 족보 선택, 엔터로 점수 확정
@@ -89,20 +124,21 @@ public class GamePanel extends JPanel{
 
 		am.put("up", new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
+				if (isInputBlocked()) return;
 				game.moveSelection(-1);
 				refresh();
 			}
 		});
 		am.put("down", new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
+				if (isInputBlocked()) return;
 				game.moveSelection(1);
 				refresh();
 			}
 		});
 		am.put("confirm", new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
-				game.confirm();
-				refresh();
+				confirmScore();
 			}
 		});
 	}

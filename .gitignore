@@ -12,6 +12,7 @@
 
 # Package Files #
 *.jar
+!YachtDice/jlayer-1.0.1.jar
 *.war
 *.nar
 *.ear
