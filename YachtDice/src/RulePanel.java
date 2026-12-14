@@ -2,7 +2,6 @@
 
 import java.awt.*;
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
 
 public class RulePanel extends JPanel {
 	// 규칙 설명 칸 텍스트

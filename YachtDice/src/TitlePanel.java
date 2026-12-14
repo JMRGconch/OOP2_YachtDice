@@ -6,7 +6,6 @@ public class TitlePanel extends JPanel {
 	private MainFrame frame;
 	private JLabel titleLabel;
 	private JButton startBtn;
-	private JButton ruleBtn;
 	private JButton lbBtn;
 	private JButton exitBtn;
 	private Image background;  // 배경 이미지

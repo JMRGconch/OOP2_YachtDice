@@ -2,7 +2,6 @@
 
 import java.awt.*;
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
 
 public class SkillPanel extends JPanel {
 	private static final Skill[] SKILLS = Skill.values();  // 스킬 목록 (이름은 Skill.getName()에서 가져옴)
