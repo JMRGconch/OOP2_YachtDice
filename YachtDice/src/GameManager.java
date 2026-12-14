@@ -20,7 +20,6 @@ public class GameManager {
 		player1 = new Player();
 		player2 = new Player();
 		reset();
-		setPlayerNames("P1", "P2");
 	}
 	
 	
