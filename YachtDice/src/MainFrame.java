@@ -41,11 +41,13 @@ public class MainFrame extends JFrame {
 			SoundPlayer.loop(TITLE_BGM);  // 타이틀 음악 (이미 재생 중이면 그대로 이어짐)
 		}
 		else if (panelName.equals("setupFrame")) {
-			setupFrame = new SetupFrame(this, gm);  // 이름 입력 창 띄움
+			if (setupFrame == null)		// setup 창이 존재하지 않을 시 (중복해서 창을 여는 걸 막기 위함)
+				setupFrame = new SetupFrame(this, gm);  // 이름 입력 창 띄움
 		}
 		else if (panelName.equals("gamePanel")) {
 			gamePanel.newGame();  // 게임 화면에 들어올 때마다 점수와 턴을 초기화
 			getContentPane().removeAll();  // 기존 패널을 없앰
+			setupFrame = null;				// setupFrame을 null로 변경
 			gamePanel.refresh();			// 플레이어 이름 정보를 받은 상태에서 화면을 다시 그리기
 			getContentPane().add(gamePanel);  // gamePanel로 패널 변경
 			SoundPlayer.loop(GAME_BGM);  // 기존 음악을 끄고 게임 음악으로 바꿈
