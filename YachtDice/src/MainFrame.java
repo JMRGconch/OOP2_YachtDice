@@ -12,9 +12,9 @@ public class MainFrame extends JFrame {
 	private LbPanel lbPanel;  // 리더보드 패널
 
 	// 배경음악: 화면이 바뀔 때 SoundPlayer.loop()를 부르면, 같은 곡이면 이어서 재생하고 다른 곡이면 바꿔서 재생
-	private static final String TITLE_BGM = "1282. Summer Time.mp3";  // 타이틀 화면 (리더보드, 이름 입력에서도 유지)
-	private static final String GAME_BGM = "1333. Tiny Break.mp3";  // 게임 화면
-	private static final String RESULT_BGM = "946. 공놀이.mp3";  // 결과 화면
+	private static final String TITLE_BGM = "타이틀.mp3";  // 타이틀 화면 (리더보드, 이름 입력에서도 유지)
+	private static final String GAME_BGM = "게임.mp3";  // 게임 화면
+	private static final String RESULT_BGM = "결과.wav";  // 결과 화면 (WAV)
 	
 	public MainFrame() {
 		setTitle("Skill Yacht - 스킬 요트");  // 프레임 타이틀

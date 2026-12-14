@@ -54,6 +54,8 @@ public class TitlePanel extends JPanel {
 				System.exit(0);  // 프로그램 종료
 			}
 		});
+		
+		// 왼쪽 아래에 음악 라이선스 표기
 	}
 
 
