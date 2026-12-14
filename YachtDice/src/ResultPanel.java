@@ -38,6 +38,7 @@ public class ResultPanel extends JPanel {
 		lbButton.setFont(lbButton.getFont().deriveFont(Font.BOLD, 18f));
 		lbButton.setPreferredSize(new Dimension(160, 45));
 		lbButton.setFocusable(false);
+		ButtonStyle.apply(lbButton);
 		lbButton.addActionListener(e -> frame.change("lbPanel"));
 		JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
 		bottom.add(lbButton);

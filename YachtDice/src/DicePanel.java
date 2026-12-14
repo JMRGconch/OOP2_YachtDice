@@ -177,6 +177,8 @@ public class DicePanel extends JPanel {
 		JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 8));
 		rollButton = new JButton("굴리기 (3)");
 		confirmChangeButton = new JButton("변경 확정");
+		ButtonStyle.apply(rollButton);
+		ButtonStyle.apply(confirmChangeButton);
 		confirmChangeButton.setEnabled(false);  // 주사위 변경 스킬을 쓸 때만 활성화 (refresh에서 처리)
 		buttonRow.add(rollButton);
 		buttonRow.add(confirmChangeButton);
