@@ -3,12 +3,13 @@
 // 오른쪽 아래: 리더보드 버튼
 
 import java.awt.*;
+import java.awt.event.*;
+
 import javax.swing.*;
 
 public class ResultPanel extends JPanel {
 	private MainFrame frame;
 	private GameManager gm;  // 게임 매니저 객체
-
 	private JLabel winnerLabel;  // "(이름) 승리!" 문구
 	private ScoreBoardPanel scoreBoardPanel;  // 결과 점수판
 	private JButton lbButton;  // 리더보드 버튼
