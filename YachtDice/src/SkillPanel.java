@@ -1,5 +1,4 @@
-// GamePanel에 넣을 스킬 UI
-// 스킬 버튼 3칸
+// 스킬 칸 (GamePanel)
 
 import java.awt.*;
 import javax.swing.*;

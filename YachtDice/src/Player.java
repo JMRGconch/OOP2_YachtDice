@@ -55,7 +55,7 @@ public class Player {
     // 에이스 ~ 식스 합계 (채운 것만)
     public int getOnesToSixes() {
         int sum = 0;
-        for (Category c : EnumSet.range(Category.ACES, Category.SIXES))
+        for (Category c : EnumSet.range(Category.ONES, Category.SIXES))
             if (isFilled(c)) sum += scores[c.getIndex()];
         return sum;
     }

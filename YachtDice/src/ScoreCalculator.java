@@ -35,7 +35,7 @@ public class ScoreCalculator {
 	// 주사위 5개로 족보 점수 계산 (switch로 각 족보 메소드에 분기)
 	private static int calcFive(Category c, int[] dice) {
 		switch (c) {
-			case ACES:           return calcNumber(dice, 1);
+			case ONES:           return calcNumber(dice, 1);
 			case TWOS:           return calcNumber(dice, 2);
 			case THREES:         return calcNumber(dice, 3);
 			case FOURS:          return calcNumber(dice, 4);

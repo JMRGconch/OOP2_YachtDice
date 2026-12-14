@@ -1,7 +1,4 @@
-// LbPanel.java
 // 리더보드 화면
-// 위: "리더보드" 제목, 가운데: 순위표 (01~05, 점수 차가 큰 순서), 오른쪽 아래: 타이틀 화면으로 버튼
-// 순위표는 JTable로 만들고, 한 칸에 두 줄(플레이어 1, 2)을 보여 주기 위해 셀 렌더러를 직접 만듦
 
 import java.awt.*;
 import java.util.Vector;
@@ -18,7 +15,7 @@ public class LbPanel extends JPanel {
 	private static final double[] COLUMN_RATIOS = { 0.2, 0.27, 0.27, 0.26 };  // 열 너비 비율
 
 	private MainFrame frame;
-	private Leaderboard leaderboard;  // 리더보드 기록 (Leaderboard.txt)
+	private Leaderboard leaderboard;
 
 	private DefaultTableModel model;  // 표의 데이터
 	private JTable table;  // 순위표
@@ -101,8 +98,6 @@ public class LbPanel extends JPanel {
 			columns.getColumn(i).setPreferredWidth((int) (COLUMN_RATIOS[i] * 1000));
 		}
 
-		// JTable을 JScrollPane에 넣지 않으면 머리글(열 이름)이 보이지 않음 → 예시처럼 머리글 없는 표
-		// 표의 맨 위 가로 선은 JTable이 그리지 않으므로 감싸는 패널의 위쪽 테두리로 그림
 		JPanel tableBox = new JPanel(new BorderLayout());
 		tableBox.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, LINE_COLOR));
 		tableBox.add(table, BorderLayout.CENTER);
@@ -115,7 +110,6 @@ public class LbPanel extends JPanel {
 	}
 
 	// 셀 하나를 그리는 렌더러: 값을 \n으로 나눠 줄마다 JLabel을 세로로 쌓음
-	// 순위 열은 가운데 정렬, 나머지 열은 왼쪽 정렬
 	private static class MultiLineRenderer implements TableCellRenderer {
 		public Component getTableCellRendererComponent(JTable table, Object value,
 				boolean isSelected, boolean hasFocus, int row, int column) {

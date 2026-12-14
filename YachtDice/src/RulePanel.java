@@ -1,4 +1,4 @@
-// GamePanel에 넣을 룰 설명 칸
+// 규칙 설명 칸 (GamePanel)
 
 import java.awt.*;
 import javax.swing.*;

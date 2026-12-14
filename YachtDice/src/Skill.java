@@ -1,4 +1,5 @@
 // 각 스킬을 식별 및 관리하기 위한 상수 열거형 클래스
+
 public enum Skill {
     DICE_CHANGE("주사위 변경", 0),
     EXTRA_ROLL("추가 굴림", 1),

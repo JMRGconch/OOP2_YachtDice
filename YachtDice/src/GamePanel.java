@@ -1,6 +1,5 @@
 // 메인 게임 화면
 // 왼쪽: 점수판, 가운데: 주사위, 오른쪽: 턴 수 + 규칙 요약, 아래: 스킬
-// 버튼을 누르면 game의 메소드를 호출하고 refresh()로 화면 전체를 다시 그린다
 
 import java.awt.*;
 import java.awt.event.*;
@@ -71,7 +70,7 @@ public class GamePanel extends JPanel{
 		refresh();
 	}
 
-	// 게임 정보 반환 (나중에 ResultPanel에서 승자를 표시할 때 사용)
+	// 게임 정보 반환 (ResultPanel에서 승자를 표시할 때 사용)
 	public GameManager getGame() {
 		return game;
 	}

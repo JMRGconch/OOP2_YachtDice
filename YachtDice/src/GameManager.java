@@ -1,20 +1,19 @@
 // 게임 진행
-// 화면(UI)은 Player를 직접 건드리지 않고 이 클래스의 메소드만 호출함
 // 동작 메소드는 성공하면 true, 지금 할 수 없는 동작이면 아무것도 하지 않고 false를 반환함
 
 public class GameManager {
-	public static final int MAX_TURN = 12;  // 플레이어마다 12턴 (족보 12개)
+	public static final int MAX_TURN = 12;  // 최대 턴 수
 
 	private Player player1;
 	private Player player2;
-	private Player currentPlayer;      // 지금 차례인 플레이어
+	private Player currentPlayer;  // 지금 차례인 플레이어
 
-	private int currentTurn;           // 현재 턴 (1 ~ 12, 두 사람이 한 번씩 하면 1 증가)
-	private int selectedIndex;         // 방향키로 고른 족보의 인덱스
-	private boolean changeMode;        // 주사위 변경 스킬로 눈을 바꾸는 중인지
-	private int changeIndex;           // 변경 모드에서 고른 주사위 번호 (-1이면 아직 안 고름)
-	private boolean skillUsedThisTurn; // 이번 턴에 스킬을 썼는지
-	private boolean rolledThisTurn;    // 이번 턴에 한 번이라도 굴렸는지
+	private int currentTurn;
+	private int selectedIndex;  // 방향키로 고른 족보의 인덱스
+	private boolean changeMode;  // 주사위 변경 스킬로 눈을 바꾸는 중인지
+	private int changeIndex;  // 변경 모드에서 고른 주사위 번호 (아직 안 골랐으면 '-1')
+	private boolean skillUsedThisTurn;  // 이번 턴에 스킬을 썼는지
+	private boolean rolledThisTurn;  // 이번 턴에 한 번이라도 주사위를 굴렸는지
 
 	public GameManager() {
 		player1 = new Player();
@@ -30,7 +29,7 @@ public class GameManager {
 		player2.setName(name2);
 	}
 
-	// 새 게임 시작: 점수, 스킬, 턴을 모두 초기화 (이름은 유지)
+	// 새 게임 시작: 점수, 스킬, 턴을 모두 초기화
 	public void reset() {
 		String name1 = player1.getName();
 		String name2 = player2.getName();
@@ -87,7 +86,7 @@ public class GameManager {
 
 	
 	// 3. 점수
-	// 족보 미리보기 점수. 아직 안 굴렸거나 이미 채운 족보면 -1 (화면에서 빈 칸으로 표시)
+	// 족보 미리보기 점수. 아직 안 굴렸거나 이미 채운 족보면 -1을 반환
 	public int getPreview(Category c) {
 		if (!rolledThisTurn || currentPlayer.isFilled(c)) return -1;
 		return ScoreCalculator.calc(c, currentPlayer.getAllDice());
