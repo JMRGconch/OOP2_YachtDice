@@ -40,6 +40,7 @@ public class LbPanel extends JPanel {
 		titleButton.setFont(titleButton.getFont().deriveFont(Font.BOLD, 18f));
 		titleButton.setPreferredSize(new Dimension(200, 45));
 		titleButton.setFocusable(false);
+		ButtonStyle.apply(titleButton);
 		titleButton.addActionListener(e -> frame.change("titlePanel"));
 		JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
 		bottom.add(titleButton);

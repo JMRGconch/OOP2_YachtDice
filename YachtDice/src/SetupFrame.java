@@ -35,6 +35,7 @@ public class SetupFrame extends JFrame {
 
         JButton submitButton = new JButton("시작");
         submitButton.setFont(submitButton.getFont().deriveFont(Font.BOLD, 20f));
+        ButtonStyle.apply(submitButton);
 
         // 시작 버튼 클릭 시 이벤트
         submitButton.addActionListener(new ActionListener() {

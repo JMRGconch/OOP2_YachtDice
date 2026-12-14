@@ -60,6 +60,7 @@ public class SkillPanel extends JPanel {
 		JButton button = new JButton(name);
 		button.setFont(button.getFont().deriveFont(Font.BOLD, 18f));  // 글씨를 조금 크게
 		button.setFocusable(false);  // 나중에 키보드 조작(setupKeys)을 할 때 버튼이 포커스를 가져가지 않게 함
+		ButtonStyle.apply(button);
 		return button;
 	}
 	

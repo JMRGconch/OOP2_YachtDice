@@ -27,6 +27,7 @@ public class TitlePanel extends JPanel {
 		startBtn = new JButton("게임 시작");
 		startBtn.setSize(200, 30);
 		startBtn.setLocation(540, 400);
+		ButtonStyle.apply(startBtn);
 		add(startBtn);
 		startBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -38,6 +39,7 @@ public class TitlePanel extends JPanel {
 		lbBtn = new JButton("리더보드");
 		lbBtn.setSize(200, 30);
 		lbBtn.setLocation(540, 440);
+		ButtonStyle.apply(lbBtn);
 		add(lbBtn);
 		lbBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -49,6 +51,7 @@ public class TitlePanel extends JPanel {
 		exitBtn = new JButton("종료");
 		exitBtn.setSize(200, 30);
 		exitBtn.setLocation(540, 480);
+		ButtonStyle.apply(exitBtn);
 		add(exitBtn);
 		exitBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
