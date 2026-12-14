@@ -12,9 +12,9 @@ public class MainFrame extends JFrame {
 	private LbPanel lbPanel;  // 리더보드 패널
 
 	// 배경음악: 화면이 바뀔 때 SoundPlayer.loop()를 부르면, 같은 곡이면 이어서 재생하고 다른 곡이면 바꿔서 재생
-	private static final String TITLE_BGM = "1282. Summer Time.mp3";  // 타이틀 화면 (리더보드, 이름 입력에서도 유지)
-	private static final String GAME_BGM = "1333. Tiny Break.mp3";  // 게임 화면
-	private static final String RESULT_BGM = "946. 공놀이.mp3";  // 결과 화면
+	private static final String TITLE_BGM = "타이틀.mp3";  // 타이틀 화면 (리더보드, 이름 입력에서도 유지)
+	private static final String GAME_BGM = "게임.mp3";  // 게임 화면
+	private static final String RESULT_BGM = "결과.wav";  // 결과 화면
 	
 	public MainFrame() {
 		setTitle("Skill Yacht - 스킬 요트");  // 프레임 타이틀
@@ -41,7 +41,7 @@ public class MainFrame extends JFrame {
 			SoundPlayer.loop(TITLE_BGM);  // 타이틀 음악 (이미 재생 중이면 그대로 이어짐)
 		}
 		else if (panelName.equals("setupFrame")) {
-			if (setupFrame == null)		// setup 창이 존재하지 않을 시 (중복해서 창을 여는 걸 막기 위함)
+			if (setupFrame == null || !setupFrame.isDisplayable())		// setup 창이 없거나 x로 닫혔을 시 (중복해서 창을 여는 걸 막기 위함)
 				setupFrame = new SetupFrame(this, gm);  // 이름 입력 창 띄움
 		}
 		else if (panelName.equals("gamePanel")) {
@@ -71,7 +71,6 @@ public class MainFrame extends JFrame {
 	}
 
 	public static void main(String[] args) {
-		// Swing 화면은 이벤트 디스패치 스레드(EDT)에서 만드는 것이 원칙
 		SwingUtilities.invokeLater(() -> {
 			new MainFrame();
 		});

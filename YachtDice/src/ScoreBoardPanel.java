@@ -1,6 +1,4 @@
-// GamePanel에 넣을 점수판 UI
-// 족보 이름 + 플레이어 2명의 점수 칸
-// ResultPanel에서도 같은 점수판을 사용함 (gamePanel을 null로 넘기면 클릭할 수 없는 결과 화면용 점수판)
+// 점수판 (GamePanel, ResultPanel)
 
 import java.awt.*;
 import java.awt.event.*;
@@ -9,7 +7,7 @@ import javax.swing.*;
 
 public class ScoreBoardPanel extends JPanel {
 	private static final int PLAYER_COUNT = 2;  // 플레이어 수
-	private static final int CATEGORY_COUNT = Category.values().length;		// 족보 개수
+	private static final int CATEGORY_COUNT = Category.values().length;  // 족보 개수
 	private static final int ROW_COUNT = CATEGORY_COUNT + 3;  // 제목 1 + 윗족보 6 + 소계 1 + 아랫족보 6 + 총점 1
 
 	private JLabel[] playerNameLabels;  // 맨 위 P1, P2 칸
@@ -23,7 +21,7 @@ public class ScoreBoardPanel extends JPanel {
 	private GamePanel gamePanel;  // 칸을 누른 뒤 화면 전체를 갱신하기 위해 사용 (결과 화면용이면 null)
 
 	public ScoreBoardPanel(GameManager game, GamePanel gamePanel) {
-		this.game = game;  // addScoreRow()에서 쓰므로 맨 먼저 저장
+		this.game = game;
 		this.gamePanel = gamePanel;
 
 		setLayout(new GridLayout(ROW_COUNT, PLAYER_COUNT + 1));  // 15줄 × 3칸 (족보, P1, P2)
@@ -36,8 +34,6 @@ public class ScoreBoardPanel extends JPanel {
 		subtotalLabels = new JLabel[PLAYER_COUNT];
 		totalLabels = new JLabel[PLAYER_COUNT];
 
-		// GridLayout은 왼쪽 → 오른쪽, 위 → 아래 순서로 채우므로 한 줄씩 족보, P1, P2 순서로 추가함
-
 		// 제목 줄
 		add(createCell("족보", 2, true));
 		for (int p = 0; p < PLAYER_COUNT; p++) {
@@ -46,7 +42,7 @@ public class ScoreBoardPanel extends JPanel {
 		}
 
 		// 윗족보 (Ones ~ Sixes)
-		for (Category c : EnumSet.range(Category.ACES, Category.SIXES)) {
+		for (Category c : EnumSet.range(Category.ONES, Category.SIXES)) {
 			addScoreRow(c, 1);
 		}
 

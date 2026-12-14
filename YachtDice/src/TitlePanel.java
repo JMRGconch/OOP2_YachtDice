@@ -9,11 +9,13 @@ public class TitlePanel extends JPanel {
 	private JButton ruleBtn;
 	private JButton lbBtn;
 	private JButton exitBtn;
-	
+	private Image background;  // 배경 이미지
+
 	public TitlePanel(MainFrame frame) {
 		this.frame = frame;
 		setLayout(null);
-		
+		background = new ImageIcon("images/타이틀배경.png").getImage();  // 배경 이미지 불러오기
+
 		// 제목 라벨 추가
 		titleLabel = new JLabel("스킬 요트");
 		titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, 80f));
@@ -56,5 +58,9 @@ public class TitlePanel extends JPanel {
 		});
 	}
 
-
+	// 배경 이미지 그리기
+	protected void paintComponent(Graphics g) {
+		super.paintComponent(g);
+		g.drawImage(background, 0, 0, 1280, 720, this);  // 이미지를 1280x720 크기로 넣기
+	}
 }

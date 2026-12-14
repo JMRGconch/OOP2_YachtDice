@@ -1,6 +1,7 @@
 // 각 족보를 식별 및 관리하기 위한 상수 열거형 클래스
+
 public enum Category {
-    ACES("Ones", 0),
+    ONES("Ones", 0),
     TWOS("Twos", 1),
     THREES("Threes", 2),
     FOURS("Fours", 3),

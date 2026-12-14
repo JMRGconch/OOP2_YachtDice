@@ -1,17 +1,16 @@
-// GamePanel에 넣을 주사위 UI
-// 주사위 굴리기 칸 + 보관된 주사위
+// 주사위 굴리기 칸, 보관된 주사위 칸 (GamePanel)
 
 import java.awt.*;
 import javax.swing.*;
 
 public class DicePanel extends JPanel {
-	private static final int DICE_COUNT = 6;  // 6번째 주사위까지 칸을 만들어 두고, 쓰지 않을 때는 숨김
-	private static final int ROLL_DELAY = 1000;  // 굴리는 애니메이션 시간 (1초)
+	private static final int DICE_COUNT = 6;  // 6번째 주사위 스킬을 고려해 최대 6으로 설정
+	private static final int ROLL_DELAY = 1000;  // 굴리는 애니메이션 시간 = 1초
 	private final ImageIcon[] diceIcons = new ImageIcon[7];  // diceIcons[1] ~ [6]은 주사위 눈, [0]은 물음표
 	private ImageIcon rollingIcon;  // 굴리는 동안 보여 줄 애니메이션 (주사위굴림.gif)
 
-	private boolean rolling = false;  // 지금 주사위가 굴러가는 중인지 (true인 1초 동안은 결과를 숨기고 조작을 막음)
-	private Timer rollTimer;  // 1초 뒤에 결과를 보여 주는 타이머 (javax.swing.Timer)
+	private boolean rolling = false;  // 현재 주사위 굴림 상태 (true이면 주사위가 굴러가는 중이므로 주사위 굴리기 버튼을 비활성화)
+	private Timer rollTimer;  // 1초 뒤에 결과를 보여 주는 타이머
 	
 	private GameManager game;  // 게임 진행
 	private GamePanel gamePanel;  // 버튼을 누른 뒤 화면 전체를 갱신하기 위해 사용
@@ -29,7 +28,7 @@ public class DicePanel extends JPanel {
 		diceIcons[0] = loadIcon("물음표.png");
 		rollingIcon = loadIcon("주사위굴림.gif");
 
-		// 1초 뒤에 한 번만 실행: 굴림 상태를 끝내고 화면을 갱신해서 결과 이미지를 보여 줌
+		// 1초 뒤에 굴림 상태를 끝내고 화면을 갱신해서 결과 이미지를 보여 줌
 		rollTimer = new Timer(ROLL_DELAY, e -> {
 			rolling = false;
 			gamePanel.refresh();
@@ -39,22 +38,15 @@ public class DicePanel extends JPanel {
 		this.game = game;
 		this.gamePanel = gamePanel;
 
-		setLayout(new BorderLayout(0, 10));  // 두 영역 사이의 거리
+		setLayout(new BorderLayout(0, 10));  // 굴리기칸과 보관칸 두 영역 사이의 거리
 		add(keptArea(), BorderLayout.NORTH);  // 보관된 주사위 칸의 위치: 위
 		add(rolledArea(), BorderLayout.CENTER);  // 주사위 및 굴리기 칸의 위치: 중앙
 		addListeners();
 	}
 
 	// 이미지 파일을 읽어 옴
-	// Eclipse는 YachtDice 폴더에서, 터미널은 저장소 최상위 폴더에서 실행할 수 있으므로 두 경로를 모두 확인
 	private ImageIcon loadIcon(String fileName) {
-		String[] folders = { "images/", "YachtDice/images/" };
-		for (String folder : folders) {
-			java.io.File file = new java.io.File(folder + fileName);
-			if (file.exists()) return new ImageIcon(file.getPath());
-		}
-		System.err.println("이미지를 찾을 수 없음: " + fileName);  // 경로 문제를 바로 알 수 있게 출력
-		return new ImageIcon();
+		return new ImageIcon("images/" + fileName);
 	}
 
 	// 버튼을 누르면 game의 메소드를 호출하고 화면을 갱신
@@ -108,7 +100,7 @@ public class DicePanel extends JPanel {
 
 			// 이전 턴의 값이 배열에 남아 있으므로, 이번 턴에 굴리기 전에는 ?로 표시
 			if (i < current.length) {
-				if (rolling) setRolling(rolledButtons[i]);  // 굴러가는 중이면 GIF
+				if (rolling) rolledButtons[i].setIcon(rollingIcon);  // 굴러가는 중이면 GIF
 				else setDie(rolledButtons[i], game.hasRolled() ? current[i] : -1);
 			}
 			else clearDie(rolledButtons[i]);
@@ -128,17 +120,9 @@ public class DicePanel extends JPanel {
 		confirmChangeButton.setEnabled(!rolling && game.isChangeMode());
 	}
 
-	// 지금 주사위가 굴러가는 중인지 (GamePanel, SkillPanel, ScoreBoardPanel에서 조작을 막을 때 사용)
+	// 현재 주사위 굴림 상태 (GamePanel, SkillPanel, ScoreBoardPanel에서 조작을 막을 때 사용)
 	public boolean isRolling() {
 		return rolling;
-	}
-
-	// 주사위 칸에 굴리는 GIF를 넣음
-	// 비활성화된 버튼은 아이콘이 회색 정지 그림으로 바뀌므로, 활성화 상태로 두고 리스너에서 클릭을 막음
-	private void setRolling(JButton button) {
-		button.setIcon(rollingIcon);
-		button.setText("");
-		button.setEnabled(true);
 	}
 
 	// 주사위 칸에 주사위 눈 이미지를 넣음. 1~6이 아닌 값(굴리기 전 등)은 모두 물음표로 표시
@@ -171,12 +155,12 @@ public class DicePanel extends JPanel {
 		return area;
 	}
 
-	// 굴린 주사위 영역 (주사위 5개 + 아래쪽 버튼 줄)
+	// 주사위 굴림 영역
 	private JPanel rolledArea() {
 		JPanel area = new JPanel(new BorderLayout());
 		area.setBorder(BorderFactory.createTitledBorder("주사위"));
 
-		// 주사위 5개를 가로로 나열
+		// 주사위를 가로로 나열
 		JPanel diceRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 0));
 		rolledButtons = new JButton[DICE_COUNT];
 		for (int i = 0; i < DICE_COUNT; i++) {
@@ -184,7 +168,7 @@ public class DicePanel extends JPanel {
 			diceRow.add(rolledButtons[i]);
 		}
 
-		// GridBagLayout은 안에 넣은 컴포넌트를 가운데에 놓으므로, 주사위 줄이 세로로도 가운데에 옴
+		// 주사위 줄을 가운데에 넣음
 		JPanel diceCenter = new JPanel(new GridBagLayout());
 		diceCenter.add(diceRow);
 		area.add(diceCenter, BorderLayout.CENTER);
@@ -204,13 +188,13 @@ public class DicePanel extends JPanel {
 	// 주사위 버튼 하나를 같은 모양으로 만듦
 	private JButton diceButton(String text) {
 		JButton button = new JButton(text);
-		button.setPreferredSize(new Dimension(80, 80));  // FlowLayout은 setSize가 아니라 PreferredSize를 따름
+		button.setPreferredSize(new Dimension(80, 80));
 		button.setFont(button.getFont().deriveFont(Font.PLAIN, 56f));  // ? 표시용
 		
 		button.setMargin(new Insets(0, 0, 0, 0));  // 기본 여백 제거
 		button.setBorderPainted(false);  // 버튼 테두리 숨김
 		button.setContentAreaFilled(false);  // 버튼 배경 숨김 (이미지만 보이도록)
-		button.setFocusable(false);  // 나중에 키보드 조작(setupKeys)을 할 때 버튼이 포커스를 가져가지 않게 함
+		button.setFocusable(false);  // 나중에 키보드 조작을 할 때 버튼이 포커스를 가져가지 않게 함
 		return button;
 	}
 }

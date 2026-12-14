@@ -1,13 +1,12 @@
 // 리더보드 기록 관리 (Leaderboard.txt에 저장하고 불러옴)
 // 순위 기준: 두 플레이어의 점수 차 (클수록 높은 순위), 상위 5개(01~05)까지만 저장
-// 파일 한 줄 = 기록 하나: 플레이어1 이름, 플레이어1 점수, 플레이어2 이름, 플레이어2 점수 (탭으로 구분)
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Vector;
 
 public class Leaderboard {
-	public static final int MAX_RECORDS = 5;  // 저장하는 기록 수 (01~05)
+	public static final int MAX_RECORDS = 5;  // 저장하는 기록 수 최대값
 	private static final String FILE_NAME = "Leaderboard.txt";
 
 	// 게임 기록 하나
@@ -65,7 +64,7 @@ public class Leaderboard {
 		save();
 	}
 
-	// Leaderboard.txt에서 기록을 읽어 옴 (파일이 없으면 빈 리더보드)
+	// Leaderboard.txt에서 기록을 읽어 옴
 	private void load() {
 		records.clear();
 		File file = getFile();
@@ -85,8 +84,7 @@ public class Leaderboard {
 				}
 			}
 		} catch (IOException e) {
-			System.err.println("리더보드 파일을 읽을 수 없음: " + file.getPath());
-			e.printStackTrace();
+			// 파일을 읽을 수 없으면 지금까지 읽은 기록만 사용
 		}
 
 		// 파일을 직접 고쳤을 수도 있으므로 다시 정렬하고 5개로 자름 (sort는 같은 점수 차끼리 순서를 유지함)
@@ -102,8 +100,7 @@ public class Leaderboard {
 				writer.println(clean(r.getName1()) + "\t" + r.getScore1() + "\t" + clean(r.getName2()) + "\t" + r.getScore2());
 			}
 		} catch (IOException e) {
-			System.err.println("리더보드 파일을 저장할 수 없음: " + file.getPath());
-			e.printStackTrace();
+			// 파일을 저장할 수 없으면 이번 기록은 파일에 남지 않음 (게임은 계속 진행)
 		}
 	}
 
@@ -119,12 +116,8 @@ public class Leaderboard {
 		return name.replaceAll("[\\t\\r\\n]", " ");
 	}
 
-	// 리더보드 파일 위치
-	// Eclipse는 YachtDice 폴더에서, 터미널은 저장소 최상위 폴더에서 실행할 수 있으므로 images 폴더가 있는 곳(YachtDice 폴더)에 둠
+	// 리더보드 파일 위치를 불러옴
 	private static File getFile() {
-		if (!new File("images").isDirectory() && new File("YachtDice/images").isDirectory()) {
-			return new File("YachtDice/" + FILE_NAME);
-		}
-		return new File(FILE_NAME);
+	    return new File(FILE_NAME);
 	}
 }
